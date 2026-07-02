@@ -176,6 +176,7 @@ def spectra(args, plot, save, verbose):
 
     # Echo result
     table, columns = _create_table(spectra)
+    spectra['date_obs'] = spectra['date_obs'].fillna("-")
 
     for _, spec in spectra.iterrows():
         table.add_row(*spec[columns].astype(str))
