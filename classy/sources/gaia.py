@@ -84,7 +84,7 @@ def _transform_data(_, data):
 
     # Apply correction by Tinaut-Ruano+ 2023
     CORR = [1.07, 1.05, 1.02, 1.01, 1.00]
-    refl = data.refl.values
+    refl = data["refl"].to_numpy(copy=True)
     refl[: len(CORR)] *= CORR
     data.refl = refl
 
