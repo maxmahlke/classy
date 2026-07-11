@@ -114,7 +114,7 @@ def query(id=None, **kwargs):
     if "query" in kwargs:
         cols_query = re.findall(r"[A-Za-z0-9._-]*", kwargs["query"])
         bft_valid_cols = rocks.load_bft(
-            full=True, filters=[("sso_name", "==", "")]
+            full=True, filters=[("name", "==", "")]
         ).columns
 
         # Ensure valid column names and translate shortforms
@@ -130,16 +130,16 @@ def query(id=None, **kwargs):
             cols_bft.append(col)
 
     if cols_bft and not config.APP_MODE:
-        bft = rocks.load_bft(columns=cols_bft + ["sso_name"])
+        bft = rocks.load_bft(columns=cols_bft + ["name"])
         bft = bft.rename(columns={v: k for k, v in BFT_SHORT.items()})
 
         if "filename" in idx.columns:
             idx.drop(columns=["filename"], inplace=True)
 
         idx = idx.reset_index(names="filename")
-        idx = idx.merge(bft, left_on="name", right_on="sso_name")
+        idx = idx.merge(bft, left_on="name", right_on="name")
         idx = idx.set_index("filename")
-        idx = idx.drop(columns=["sso_name"])
+        idx = idx.drop(columns=["name"])
 
     # Filter based on passed selection criteria
     for column, value in kwargs.items():
@@ -192,7 +192,7 @@ def query(id=None, **kwargs):
                 value = [value]
 
             # strict or startswith matching?
-            if column in ["sso_class"]:
+            if column in ["class"]:
                 idx = idx.loc[idx[column].str.startswith(value[0])]
             else:
                 idx = idx.loc[idx[column].isin(value)]
