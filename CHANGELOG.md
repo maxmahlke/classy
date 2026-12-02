@@ -1,3 +1,6 @@
+# 0.8.9 - 2026-12-02
+- Add support for Gaia DR4
+
 # 0.8.8 - 2026-02-05
 - Add remove_continuum method for spectra (#15)
 - Fail graciously when CDS files are unavailable or corrupted
