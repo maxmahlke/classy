@@ -160,7 +160,8 @@ def plot_gaia_spectrum(ax, spec, **kwargs):
     color = kwargs["color"] if "color" in kwargs else "black"
 
     # Line to guide the eye
-    ax.plot(spec.wave, spec.refl, ls=":", lw=1, c=color, zorder=100, label=spec.name)
+    ls = ":" if "DR3" in spec.source else "--"
+    ax.plot(spec.wave, spec.refl, ls=ls, lw=1, c=color, zorder=100, label=spec.name)
 
     refl_err = np.array([0] * len(spec)) if spec.refl_err is None else spec.refl_err
 
