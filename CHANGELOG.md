@@ -1,3 +1,7 @@
+# 0.8.10 - 2026-12-02
+- Adapt linestyles of Gaia DR3 and DR4 plots
+
+- Add support for Gaia DR4
 # 0.8.9 - 2026-12-02
 - Add support for Gaia DR4
 
