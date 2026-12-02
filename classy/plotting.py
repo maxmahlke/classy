@@ -126,7 +126,8 @@ def _plot_spectrum(ax, spec, **kwargs):
 
     """
 
-    if spec.source == "Gaia" and spec.host == "Gaia":
+    if spec.host == "Gaia":
+        kwargs.setdefault("color", getattr(spec, "_color", "black"))
         return plot_gaia_spectrum(ax, spec, **kwargs)
 
     ax.plot(spec.wave, spec.refl, c=spec._color, label=spec.name)

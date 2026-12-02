@@ -72,6 +72,9 @@ def load():
         low_memory=False,
         index_col="filename",
     )
+
+    # Relabel Gaia DR3 entries of indices built before the addition of DR4
+    index.loc[(index.module == "gaia") & (index.source == "Gaia"), "source"] = "GaiaDR3"
     return index
 
 
@@ -191,6 +194,10 @@ def query(id=None, **kwargs):
             if not isinstance(value, (list, tuple)):
                 value = [value]
 
+            # 'Gaia' refers to the latest data release
+            if column == "source":
+                value = ["GaiaDR4" if v == "Gaia" else v for v in value]
+
             # strict or startswith matching?
             if column in ["class"]:
                 idx = idx.loc[idx[column].str.startswith(value[0])]
@@ -275,7 +282,7 @@ def build():
         "akari": f"[dim]{'[64] AKARI':>22}[/dim]",
         "smass": f"[dim]{'[1911] SMASS':>22}[/dim]",
         "mithneos": f"[dim]{'[2256] MITHNEOS':>22}[/dim]",
-        "gaia": f"[dim]{'[60518] Gaia':>22}[/dim]",
+        "gaia": f"[dim]{'Gaia DR3+DR4':>22}[/dim]",
     }
 
     with progress.Progress(

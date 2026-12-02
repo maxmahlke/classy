@@ -489,7 +489,7 @@ class Spectrum:
                     "The spectrum does not have a 'filename' attribute that points to the original data file."
                 )
 
-            if self.source == "Gaia" and hasattr(self, "host") and self.host == "Gaia":
+            if hasattr(self, "host") and self.host == "Gaia":
                 # Create virtual file and write to disk
                 data = sources.gaia._load_virtual_file(
                     pd.Series(

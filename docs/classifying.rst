@@ -128,7 +128,7 @@ function. The ``taxonomy`` argument can be used to choose between different taxo
 .. code-block:: python
 
    >>> import classy
-   >>> ceres = classy.Spectra(1, source='Gaia')[0]
+   >>> ceres = classy.Spectra(1, source='GaiaDR3')[0]
    >>> ceres.classify() # taxonomy='mahlke' is default
    >>> ceres.classify(taxonomy='tholen') # Tholen 1984 (requires extrapolation)
    >>> ceres.classify(taxonomy='demeo') # DeMeo+ 2009 (fails due to wavelength range)
@@ -221,7 +221,7 @@ which gives
    ECAS/Aschera,Aschera,E,,E,pds/gbo.ast.ecas.phot/data/214.csv
    Misc/Aschera,Aschera,E,,,pds/gbo.ast-mb.reddy.spectra/data/2006/214_aschera.tab
    S3OS2/Aschera,Aschera,E,,,pds/EAR_A_I0052_8_S3OS2_V1_0/data/n00166_n00307/00214_aschera.tab
-   Gaia/Aschera,Aschera,E,,E,gaia/part05/aschera.csv
+   GaiaDR3/Aschera,Aschera,E,,E,gaia/part05/aschera.csv
    DM09/Aschera,Aschera,E,,E,demeo2009/a000214.sp33.txt
    Misc/Aschera,Aschera,E,,,pds/gbo.ast.irtf-spex-collection.spectra/data/clarketal2004/214_030816t055017.tab
    SMASS/Aschera,Aschera,S,,,smass/smass2/a000214.[2]
@@ -247,4 +247,4 @@ To export the spectral data of many ``Spectra``, run the ``Spectrum.export`` met
 
 .. [#f1] If the missing part represents less than a given limit, the spectrum will be extrapolated linearly to cover the required range for classification. This is most useful for the Gaia DR3 spectra (0.374 - 1.034μm) and the Tholen taxonomy (0.337 - 1.041µm). More on this limit and its configuration can be found :ref:`here <extrapolation_limit>`.
 
-.. [#f2] The ``name`` attribute represents the ``source`` of the spectrum and the name of its target, if specified, e.g. ``Gaia/Lutetia``.
+.. [#f2] The ``name`` attribute represents the ``source`` of the spectrum and the name of its target, if specified, e.g. ``GaiaDR4/Lutetia``.

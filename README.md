@@ -31,6 +31,35 @@ Carry, and Mattei 2022](https://arxiv.org/abs/2203.11229), it now offers
 multiple taxonomic systems and a suite of quality-of-life features for
 spectroscopic analysis.
 
+# Gaia DR4 is here
+
+`classy` now includes the asteroid reflectance spectra of Gaia DR4, released on
+December 2, 2026. The DR3 spectra remain available. Run `classy status` to
+download the new spectra and update your index ("classy status" > "Retrieve public spectra").
+
+Select a release with `source='GaiaDR4'` or `source='GaiaDR3'`. `source='Gaia'`
+refers to the latest release, DR4.
+
+*Example*: Compare the DR3 and DR4 spectra of (21) Lutetia.
+
+```python
+>>> import classy
+>>> [spec.name for spec in classy.Spectra(21, source="Gaia")]  # defaults to DR4
+['GaiaDR4/Lutetia']
+>>> spectra = classy.Spectra(21, source=["GaiaDR3", "GaiaDR4"])
+>>> spectra.classify()
+>>> spectra.plot()
+```
+
+or via the command line
+
+```shell
+$ classy spectra lutetia --source GaiaDR3,GaiaDR4 --plot
+```
+
+Note that `classy` applies the correction of [Tinaut-Ruano+ 2023](https://arxiv.org/abs/2301.02157)
+to the DR3 spectra only.
+
 # Showcase
 
 Things that ``classy`` tries to do well. All functionality is available via the command line and the `python` interface.

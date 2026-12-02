@@ -13,7 +13,8 @@ SOURCES = [
     "AKARI",
     "CDS",
     "ECAS",
-    "Gaia",
+    "GaiaDR3",
+    "GaiaDR4",
     "M4AST",
     "MANOS",
     "MITHNEOS",
@@ -40,7 +41,7 @@ def _retrieve_spectra():
         akari: f"[dim]{'[64] AKARI':>22}[/dim]",
         smass: f"[dim]{'[1911] SMASS':>22}[/dim]",
         mithneos: f"[dim]{'[2256] MITHNEOS':>22}[/dim]",
-        gaia: f"[dim]{'[60518] Gaia':>22}[/dim]",
+        gaia: f"[dim]{'Gaia DR3+DR4':>22}[/dim]",
     }
 
     with progress.Progress(
