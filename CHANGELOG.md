@@ -1,3 +1,6 @@
+# 0.8.11 - 2026-12-03
+- Fixed failing source retrieval blocking other source downloads
+
 # 0.8.10 - 2026-12-02
 - Adapt linestyles of Gaia DR3 and DR4 plots
 
