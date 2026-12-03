@@ -85,9 +85,14 @@ def copy_url(url, path):
 
     # prog.update(task, total=content_length)
 
-    with open(path, "wb") as dest_file:
-        # prog.start_task(task)
-        for data in iter(partial(response.read, 32768), b""):
-            dest_file.write(data)
-            # prog.update(task, advance=len(data))
+    try:
+        with open(path, "wb") as dest_file:
+            # prog.start_task(task)
+            for data in iter(partial(response.read, 32768), b""):
+                dest_file.write(data)
+                # prog.update(task, advance=len(data))
+    except Exception:
+        # Do not leave a partial file behind, it would be mistaken for a cached archive
+        path.unlink(missing_ok=True)
+        return False
     return True

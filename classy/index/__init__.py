@@ -304,6 +304,9 @@ def build():
                 getattr(sources, module)._build_index()
             except FileNotFoundError:
                 pass
+            except Exception as exc:
+                # A failing source must not prevent the others from being indexed
+                logger.error(f"{module} - Indexing failed, skipping: {exc!r}")
             pbar.update(tasks[module], visible=False)
 
             # Update overall bar

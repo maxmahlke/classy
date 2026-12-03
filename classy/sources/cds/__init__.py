@@ -37,16 +37,20 @@ def _retrieve_spectra():
         else:
             try:
                 success = utils.download.archive(URL, PATH_ARCHIVE)
-            except:
-                logger.error(f"cds/{repo} - Download failed, skipping.")
+            except Exception:
+                success = False
 
             if not success:
+                logger.error(f"cds/{repo} - Download failed, skipping.")
+                PATH_ARCHIVE.unlink(missing_ok=True)
                 continue
 
         try:
             utils.unpack(PATH_ARCHIVE, encoding="tar.gz")
-        except:
+        except Exception:
+            # Remove the corrupt archive so that it is downloaded again next time
             logger.error(f"cds/{repo} - Unpacking failed, skipping.")
+            PATH_ARCHIVE.unlink(missing_ok=True)
 
 
 def _build_index():
@@ -57,4 +61,9 @@ def _build_index():
         PATH_ARCHIVE = PATH_CDS / repo
         # Add spectra to index
         PATH_REPO = PATH_ARCHIVE.with_suffix("")
+
+        if not PATH_REPO.is_dir():
+            logger.warning(f"cds/{repo} - Spectra not found, skipping.")
+            continue
+
         getattr(sources.cds, repo.lower())._build_index(PATH_REPO)

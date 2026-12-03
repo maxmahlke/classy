@@ -4,6 +4,7 @@ import pandas as pd
 from classy import config
 from classy import core
 from classy import sources
+from classy.utils.logging import logger
 
 from . import akari, cds, gaia, m4ast, manos, mithneos, pds, private, smass
 
@@ -56,7 +57,15 @@ def _retrieve_spectra():
 
         for i, module in enumerate(MODULES):
             tasks[module] = pbar.add_task(DESCS[module], visible=True, total=None)
-            module._retrieve_spectra()
+
+            # A failing source must not prevent the others from being retrieved
+            try:
+                module._retrieve_spectra()
+            except Exception as exc:
+                logger.error(
+                    f"{module.__name__.split('.')[-1]} - Retrieving spectra failed, skipping: {exc!r}"
+                )
+
             pbar.update(tasks[module], total=1)
             pbar.advance(tasks[module])
 
